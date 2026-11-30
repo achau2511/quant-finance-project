@@ -48,27 +48,26 @@ def returns_panel(data):
     return data["returns"].pivot(index="date", columns="company_id", values="ret").sort_index()
 
 
+def size_vs_past(f, col):
+    size = f[col].abs()
+    past_median = size.groupby(f["company_id"]).transform(
+        lambda x: x.shift(1).rolling(4, min_periods=2).median())
+    return size / past_median
+
+
 def clean_fundamentals(f):
-    """Fix obvious data errors using only each company's PAST quarters (no look-ahead).
-    - sales and total assets can't be negative -> treat a negative value as missing
-    - a value more than 20x (or less than 1/20) of the company's last 4 quarters -> wrong units -> missing
-    - quarterly earnings bigger than that quarter's sales -> missing
-    (operating cash flow is not used by any signal, so it is left as it is)"""
     f = f.sort_values(["company_id", "fiscal_period_end"]).copy()
 
     for col in ["sales", "total_assets"]:
         f.loc[f[col] < 0, col] = np.nan
 
     for col in ["book_equity", "sales", "total_assets"]:
-        size = f[col].abs()
-        past_median = size.groupby(f["company_id"]).transform(
-            lambda x: x.shift(1).rolling(4, min_periods=2).median())
-        ratio = size / past_median
+        ratio = size_vs_past(f, col)
         bad = (ratio > 20) | (ratio < 1 / 20)
         f.loc[bad, col] = np.nan
 
-    bad = f["earnings"].abs() > f["sales"]
-    f.loc[bad, "earnings"] = np.nan
+    ratio = size_vs_past(f, "earnings")
+    f.loc[ratio > 300, "earnings"] = np.nan
     return f
 
 
