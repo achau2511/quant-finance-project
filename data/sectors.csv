@@ -1,0 +1,1127 @@
+company_id,sector,ipo_date
+C0001,Information Technology,1999-01-31
+C0002,Financials,2016-04-30
+C0003,Health Care,1955-08-31
+C0004,Communication Services,2010-04-30
+C0005,Consumer Discretionary,1998-01-31
+C0006,Information Technology,1992-12-31
+C0007,Industrials,1977-10-31
+C0008,Financials,2006-10-31
+C0009,Consumer Discretionary,1962-11-30
+C0010,Real Estate,2015-04-30
+C0011,Communication Services,2000-11-30
+C0012,Financials,1998-03-31
+C0013,Health Care,1976-05-31
+C0014,Health Care,2008-09-30
+C0015,Industrials,2006-12-31
+C0016,Financials,2019-09-30
+C0017,Consumer Staples,1989-12-31
+C0018,Materials,1960-08-31
+C0019,Financials,2011-12-31
+C0020,Industrials,2006-06-30
+C0021,Financials,2018-11-30
+C0022,Health Care,2009-04-30
+C0023,Financials,1971-05-31
+C0024,Consumer Discretionary,1965-12-31
+C0025,Consumer Discretionary,1995-12-31
+C0026,Communication Services,2003-06-30
+C0027,Information Technology,2014-06-30
+C0028,Consumer Staples,2004-07-31
+C0029,Information Technology,2014-02-28
+C0030,Industrials,2012-01-31
+C0031,Health Care,2012-10-31
+C0032,Utilities,1969-10-31
+C0033,Health Care,2010-09-30
+C0034,Health Care,1980-05-31
+C0035,Consumer Staples,1965-08-31
+C0036,Financials,2004-06-30
+C0037,Financials,1953-08-31
+C0038,Communication Services,1981-11-30
+C0039,Information Technology,2020-11-30
+C0040,Financials,1985-12-31
+C0041,Information Technology,1999-10-31
+C0042,Communication Services,2003-03-31
+C0043,Health Care,2010-05-31
+C0044,Consumer Discretionary,1961-08-31
+C0045,Consumer Discretionary,1968-10-31
+C0046,Industrials,1955-01-31
+C0047,Financials,1988-09-30
+C0048,Industrials,1966-02-28
+C0049,Materials,1953-10-31
+C0050,Utilities,1990-04-30
+C0051,Financials,1979-10-31
+C0052,Consumer Discretionary,1964-06-30
+C0053,Information Technology,1971-10-31
+C0054,Energy,2010-06-30
+C0055,Communication Services,2020-01-31
+C0056,Financials,2014-01-31
+C0057,Information Technology,2013-10-31
+C0058,Financials,1961-03-31
+C0059,Materials,1952-03-31
+C0060,Financials,1956-08-31
+C0061,Information Technology,1999-10-31
+C0062,Consumer Discretionary,1982-10-31
+C0063,Utilities,1988-11-30
+C0064,Industrials,2010-06-30
+C0065,Financials,1974-06-30
+C0066,Consumer Discretionary,1985-12-31
+C0067,Consumer Discretionary,2011-11-30
+C0068,Consumer Discretionary,2020-08-31
+C0069,Energy,1982-08-31
+C0070,Information Technology,2000-09-30
+C0071,Information Technology,1994-06-30
+C0072,Consumer Staples,1988-03-31
+C0073,Real Estate,2017-07-31
+C0074,Financials,1995-05-31
+C0075,Industrials,1956-06-30
+C0076,Financials,1966-02-28
+C0077,Health Care,2011-02-28
+C0078,Health Care,2014-09-30
+C0079,Financials,2003-03-31
+C0080,Financials,1960-01-31
+C0081,Industrials,1989-07-31
+C0082,Health Care,1967-02-28
+C0083,Health Care,2013-09-30
+C0084,Materials,2018-06-30
+C0085,Financials,1951-02-28
+C0086,Utilities,1992-04-30
+C0087,Materials,1969-07-31
+C0088,Information Technology,1981-12-31
+C0089,Financials,1986-06-30
+C0090,Information Technology,2015-09-30
+C0091,Industrials,1958-09-30
+C0092,Real Estate,1974-05-31
+C0093,Financials,1988-05-31
+C0094,Information Technology,2010-03-31
+C0095,Consumer Discretionary,1956-04-30
+C0096,Health Care,1991-04-30
+C0097,Consumer Discretionary,2006-06-30
+C0098,Information Technology,1984-03-31
+C0099,Consumer Discretionary,1999-08-31
+C0100,Utilities,1993-11-30
+C0101,Energy,1993-05-31
+C0102,Financials,2017-11-30
+C0103,Health Care,1993-04-30
+C0104,Consumer Staples,2006-12-31
+C0105,Information Technology,2013-08-31
+C0106,Health Care,1967-01-31
+C0107,Health Care,2013-05-31
+C0108,Financials,1955-12-31
+C0109,Energy,2004-10-31
+C0110,Industrials,2010-03-31
+C0111,Health Care,1958-01-31
+C0112,Information Technology,1982-08-31
+C0113,Health Care,1966-09-30
+C0114,Information Technology,1995-03-31
+C0115,Information Technology,1999-12-31
+C0116,Information Technology,2012-07-31
+C0117,Industrials,2004-09-30
+C0118,Industrials,1987-07-31
+C0119,Consumer Discretionary,1988-03-31
+C0120,Consumer Discretionary,2004-05-31
+C0121,Information Technology,1972-10-31
+C0122,Consumer Staples,1985-03-31
+C0123,Materials,2004-03-31
+C0124,Financials,2013-02-28
+C0125,Energy,1978-07-31
+C0126,Communication Services,1960-10-31
+C0127,Consumer Discretionary,1999-01-31
+C0128,Consumer Discretionary,1955-01-31
+C0129,Financials,1959-02-28
+C0130,Health Care,2020-09-30
+C0131,Information Technology,2020-08-31
+C0132,Energy,1950-08-31
+C0133,Real Estate,2006-11-30
+C0134,Information Technology,1952-10-31
+C0135,Industrials,2014-03-31
+C0136,Financials,1990-03-31
+C0137,Communication Services,2006-02-28
+C0138,Information Technology,2020-02-29
+C0139,Information Technology,2007-09-30
+C0140,Consumer Staples,1953-12-31
+C0141,Real Estate,1962-01-31
+C0142,Information Technology,2011-10-31
+C0143,Information Technology,2020-01-31
+C0144,Financials,2002-06-30
+C0145,Materials,1998-09-30
+C0146,Industrials,1955-08-31
+C0147,Financials,1979-02-28
+C0148,Industrials,2003-09-30
+C0149,Information Technology,1981-05-31
+C0150,Financials,1990-11-30
+C0151,Health Care,2000-05-31
+C0152,Information Technology,1995-11-30
+C0153,Information Technology,1971-02-28
+C0154,Information Technology,1970-09-30
+C0155,Energy,1962-02-28
+C0156,Financials,2008-11-30
+C0157,Consumer Discretionary,2020-07-31
+C0158,Industrials,1980-11-30
+C0159,Energy,1962-05-31
+C0160,Consumer Discretionary,2005-07-31
+C0161,Materials,1957-02-28
+C0162,Energy,1993-02-28
+C0163,Information Technology,1998-04-30
+C0164,Industrials,1956-07-31
+C0165,Financials,2018-08-31
+C0166,Health Care,1965-01-31
+C0167,Financials,2004-10-31
+C0168,Financials,2002-07-31
+C0169,Industrials,1985-06-30
+C0170,Information Technology,1955-10-31
+C0171,Utilities,1957-04-30
+C0172,Information Technology,2018-07-31
+C0173,Communication Services,2000-06-30
+C0174,Health Care,1991-09-30
+C0175,Utilities,1985-11-30
+C0176,Consumer Discretionary,1980-11-30
+C0177,Industrials,1973-11-30
+C0178,Health Care,1969-11-30
+C0179,Consumer Discretionary,1979-06-30
+C0180,Health Care,2007-01-31
+C0181,Consumer Staples,1958-05-31
+C0182,Consumer Staples,1956-07-31
+C0183,Financials,1951-04-30
+C0184,Utilities,1987-04-30
+C0185,Information Technology,1978-12-31
+C0186,Energy,2013-07-31
+C0187,Energy,1965-08-31
+C0188,Financials,2005-10-31
+C0189,Communication Services,1999-12-31
+C0190,Utilities,2009-05-31
+C0191,Real Estate,1988-04-30
+C0192,Health Care,1995-04-30
+C0193,Consumer Discretionary,1978-03-31
+C0194,Health Care,2001-10-31
+C0195,Consumer Staples,1978-03-31
+C0196,Information Technology,1993-11-30
+C0197,Health Care,1970-12-31
+C0198,Energy,1957-10-31
+C0199,Real Estate,1958-01-31
+C0200,Information Technology,1989-08-31
+C0201,Health Care,1994-03-31
+C0202,Utilities,1950-04-30
+C0203,Consumer Discretionary,2014-07-31
+C0204,Health Care,2011-10-31
+C0205,Information Technology,2005-09-30
+C0206,Health Care,2020-06-30
+C0207,Industrials,2003-05-31
+C0208,Financials,1968-06-30
+C0209,Energy,1952-06-30
+C0210,Health Care,1971-02-28
+C0211,Health Care,1970-07-31
+C0212,Financials,1962-06-30
+C0213,Consumer Discretionary,1979-02-28
+C0214,Financials,1982-11-30
+C0215,Communication Services,2012-10-31
+C0216,Financials,1968-01-31
+C0217,Financials,1974-10-31
+C0218,Consumer Discretionary,1984-11-30
+C0219,Consumer Discretionary,2020-01-31
+C0220,Health Care,2009-05-31
+C0221,Health Care,1962-05-31
+C0222,Industrials,1971-10-31
+C0223,Consumer Staples,1999-02-28
+C0224,Energy,2015-04-30
+C0225,Information Technology,1956-02-29
+C0226,Utilities,1956-01-31
+C0227,Energy,2007-03-31
+C0228,Utilities,1968-01-31
+C0229,Industrials,1980-03-31
+C0230,Information Technology,1979-03-31
+C0231,Materials,1980-08-31
+C0232,Consumer Discretionary,1991-11-30
+C0233,Consumer Staples,1965-06-30
+C0234,Financials,2006-01-31
+C0235,Health Care,2007-09-30
+C0236,Energy,1953-10-31
+C0237,Communication Services,2009-05-31
+C0238,Consumer Discretionary,2020-04-30
+C0239,Consumer Staples,1967-10-31
+C0240,Utilities,1952-08-31
+C0241,Energy,2005-12-31
+C0242,Materials,2018-06-30
+C0243,Financials,1993-09-30
+C0244,Information Technology,1950-11-30
+C0245,Financials,1979-02-28
+C0246,Information Technology,1953-08-31
+C0247,Industrials,2007-01-31
+C0248,Utilities,1953-07-31
+C0249,Materials,2012-05-31
+C0250,Industrials,2009-12-31
+C0251,Consumer Discretionary,2004-05-31
+C0252,Consumer Discretionary,1969-11-30
+C0253,Health Care,2013-01-31
+C0254,Information Technology,1956-10-31
+C0255,Utilities,1985-05-31
+C0256,Consumer Staples,2002-04-30
+C0257,Consumer Discretionary,2010-05-31
+C0258,Health Care,1959-03-31
+C0259,Financials,1956-02-29
+C0260,Health Care,2020-12-31
+C0261,Energy,1978-03-31
+C0262,Consumer Discretionary,1969-11-30
+C0263,Energy,1952-05-31
+C0264,Financials,1986-06-30
+C0265,Information Technology,2014-06-30
+C0266,Industrials,1993-05-31
+C0267,Financials,1957-09-30
+C0268,Materials,1966-06-30
+C0269,Information Technology,1983-07-31
+C0270,Industrials,2011-12-31
+C0271,Information Technology,2015-01-31
+C0272,Health Care,1957-05-31
+C0273,Consumer Discretionary,2014-06-30
+C0274,Utilities,2005-06-30
+C0275,Information Technology,1989-09-30
+C0276,Information Technology,1977-02-28
+C0277,Information Technology,1977-10-31
+C0278,Health Care,2017-07-31
+C0279,Communication Services,1983-10-31
+C0280,Information Technology,2011-03-31
+C0281,Information Technology,1983-06-30
+C0282,Financials,1975-06-30
+C0283,Consumer Discretionary,1978-08-31
+C0284,Consumer Discretionary,2008-10-31
+C0285,Industrials,1974-02-28
+C0286,Industrials,1966-09-30
+C0287,Real Estate,2001-04-30
+C0288,Communication Services,1960-02-29
+C0289,Financials,2013-02-28
+C0290,Energy,2015-01-31
+C0291,Health Care,1983-09-30
+C0292,Industrials,1964-12-31
+C0293,Financials,1971-02-28
+C0294,Utilities,1983-05-31
+C0295,Industrials,1952-02-29
+C0296,Health Care,2005-05-31
+C0297,Materials,1975-09-30
+C0298,Industrials,1979-12-31
+C0299,Communication Services,1968-04-30
+C0300,Consumer Discretionary,2005-10-31
+C0301,Industrials,2018-07-31
+C0302,Communication Services,1980-08-31
+C0303,Financials,2016-08-31
+C0304,Health Care,2007-12-31
+C0305,Industrials,1967-04-30
+C0306,Information Technology,1957-10-31
+C0307,Information Technology,2000-11-30
+C0308,Information Technology,1968-06-30
+C0309,Industrials,2004-01-31
+C0310,Consumer Discretionary,2019-11-30
+C0311,Information Technology,1986-11-30
+C0312,Health Care,1984-07-31
+C0313,Consumer Discretionary,1967-07-31
+C0314,Consumer Discretionary,1984-01-31
+C0315,Information Technology,2007-03-31
+C0316,Consumer Discretionary,2009-02-28
+C0317,Consumer Discretionary,2009-01-31
+C0318,Health Care,2010-09-30
+C0319,Materials,1981-08-31
+C0320,Information Technology,2016-03-31
+C0321,Health Care,2020-08-31
+C0322,Materials,1979-05-31
+C0323,Information Technology,1984-05-31
+C0324,Consumer Staples,1979-02-28
+C0325,Industrials,1965-12-31
+C0326,Consumer Staples,1989-05-31
+C0327,Consumer Staples,1950-05-31
+C0328,Consumer Discretionary,2012-10-31
+C0329,Consumer Discretionary,1962-01-31
+C0330,Energy,2003-11-30
+C0331,Information Technology,1989-09-30
+C0332,Information Technology,1984-02-29
+C0333,Information Technology,2015-01-31
+C0334,Financials,1956-01-31
+C0335,Industrials,2004-12-31
+C0336,Industrials,1999-10-31
+C0337,Information Technology,1955-12-31
+C0338,Information Technology,1999-08-31
+C0339,Health Care,1982-03-31
+C0340,Health Care,1963-03-31
+C0341,Financials,1994-12-31
+C0342,Communication Services,1988-01-31
+C0343,Health Care,2013-04-30
+C0344,Consumer Discretionary,1964-09-30
+C0345,Information Technology,2008-05-31
+C0346,Information Technology,1952-12-31
+C0347,Communication Services,1998-10-31
+C0348,Consumer Discretionary,1951-09-30
+C0349,Communication Services,1991-01-31
+C0350,Materials,1969-02-28
+C0351,Consumer Staples,1978-04-30
+C0352,Consumer Staples,1982-02-28
+C0353,Communication Services,2012-02-29
+C0354,Industrials,1975-07-31
+C0355,Real Estate,1983-10-31
+C0356,Energy,1980-10-31
+C0357,Industrials,1959-03-31
+C0358,Consumer Discretionary,1980-01-31
+C0359,Consumer Discretionary,1953-06-30
+C0360,Information Technology,1969-03-31
+C0361,Industrials,1973-09-30
+C0362,Industrials,1986-08-31
+C0363,Health Care,1981-08-31
+C0364,Utilities,1980-11-30
+C0365,Health Care,1955-09-30
+C0366,Utilities,1957-12-31
+C0367,Information Technology,1953-10-31
+C0368,Information Technology,1993-12-31
+C0369,Utilities,1986-02-28
+C0370,Information Technology,2015-10-31
+C0371,Industrials,2014-04-30
+C0372,Communication Services,1998-02-28
+C0373,Information Technology,1998-01-31
+C0374,Communication Services,2000-03-31
+C0375,Materials,1954-11-30
+C0376,Utilities,2014-05-31
+C0377,Utilities,2011-03-31
+C0378,Health Care,2011-03-31
+C0379,Consumer Discretionary,1961-07-31
+C0380,Financials,1975-06-30
+C0381,Materials,1964-01-31
+C0382,Energy,1984-06-30
+C0383,Information Technology,1973-10-31
+C0384,Industrials,2020-11-30
+C0385,Health Care,1983-07-31
+C0386,Materials,1999-12-31
+C0387,Health Care,1990-11-30
+C0388,Financials,2010-06-30
+C0389,Information Technology,1995-09-30
+C0390,Financials,2010-03-31
+C0391,Industrials,2012-11-30
+C0392,Communication Services,1973-09-30
+C0393,Financials,1977-05-31
+C0394,Utilities,1989-07-31
+C0395,Information Technology,1989-06-30
+C0396,Communication Services,1957-07-31
+C0397,Energy,1982-08-31
+C0398,Health Care,1955-05-31
+C0399,Communication Services,1980-12-31
+C0400,Financials,1994-06-30
+C0401,Industrials,2016-07-31
+C0402,Information Technology,1953-08-31
+C0403,Financials,2015-07-31
+C0404,Financials,1954-07-31
+C0405,Communication Services,1968-03-31
+C0406,Consumer Discretionary,1973-12-31
+C0407,Health Care,2009-09-30
+C0408,Health Care,2010-09-30
+C0409,Industrials,2011-12-31
+C0410,Health Care,2014-04-30
+C0411,Consumer Discretionary,1963-07-31
+C0412,Energy,1958-09-30
+C0413,Industrials,1962-02-28
+C0414,Information Technology,1995-08-31
+C0415,Consumer Discretionary,1962-06-30
+C0416,Information Technology,1984-11-30
+C0417,Consumer Staples,1969-05-31
+C0418,Real Estate,2004-05-31
+C0419,Energy,1960-02-29
+C0420,Consumer Discretionary,1952-06-30
+C0421,Industrials,1961-04-30
+C0422,Utilities,2009-04-30
+C0423,Energy,1961-02-28
+C0424,Real Estate,1991-05-31
+C0425,Consumer Discretionary,1962-04-30
+C0426,Materials,1958-11-30
+C0427,Consumer Discretionary,2019-03-31
+C0428,Communication Services,2013-08-31
+C0429,Information Technology,1985-08-31
+C0430,Consumer Discretionary,1964-12-31
+C0431,Health Care,1984-12-31
+C0432,Financials,1978-02-28
+C0433,Information Technology,2000-08-31
+C0434,Energy,2008-09-30
+C0435,Industrials,1960-09-30
+C0436,Consumer Discretionary,1958-08-31
+C0437,Consumer Discretionary,1973-10-31
+C0438,Utilities,1995-07-31
+C0439,Consumer Staples,2017-05-31
+C0440,Information Technology,1953-01-31
+C0441,Health Care,1960-10-31
+C0442,Information Technology,1963-09-30
+C0443,Information Technology,2015-09-30
+C0444,Health Care,2010-03-31
+C0445,Consumer Discretionary,2006-08-31
+C0446,Information Technology,2011-04-30
+C0447,Consumer Staples,2003-08-31
+C0448,Consumer Discretionary,1970-02-28
+C0449,Energy,2017-10-31
+C0450,Health Care,1950-04-30
+C0451,Industrials,1971-12-31
+C0452,Financials,1957-07-31
+C0453,Financials,1962-03-31
+C0454,Health Care,1969-11-30
+C0455,Communication Services,1956-02-29
+C0456,Materials,1969-10-31
+C0457,Industrials,1985-02-28
+C0458,Utilities,1960-11-30
+C0459,Information Technology,2015-04-30
+C0460,Industrials,1962-06-30
+C0461,Information Technology,1986-12-31
+C0462,Financials,2006-08-31
+C0463,Consumer Staples,1956-08-31
+C0464,Industrials,2014-05-31
+C0465,Energy,1988-09-30
+C0466,Consumer Discretionary,1958-12-31
+C0467,Materials,1993-01-31
+C0468,Financials,2005-11-30
+C0469,Communication Services,1972-01-31
+C0470,Materials,1961-09-30
+C0471,Materials,2005-07-31
+C0472,Financials,2007-06-30
+C0473,Real Estate,2005-07-31
+C0474,Industrials,2008-06-30
+C0475,Information Technology,1973-11-30
+C0476,Information Technology,1958-12-31
+C0477,Health Care,2003-04-30
+C0478,Health Care,2019-01-31
+C0479,Consumer Staples,2014-12-31
+C0480,Financials,1964-04-30
+C0481,Industrials,1964-01-31
+C0482,Real Estate,1989-02-28
+C0483,Consumer Staples,1952-10-31
+C0484,Communication Services,1968-01-31
+C0485,Financials,1959-03-31
+C0486,Consumer Staples,1953-02-28
+C0487,Consumer Staples,1958-11-30
+C0488,Materials,1965-01-31
+C0489,Consumer Discretionary,2016-07-31
+C0490,Information Technology,1960-10-31
+C0491,Consumer Discretionary,1982-08-31
+C0492,Information Technology,2016-12-31
+C0493,Consumer Discretionary,1974-05-31
+C0494,Information Technology,2017-01-31
+C0495,Information Technology,2005-09-30
+C0496,Health Care,2014-01-31
+C0497,Real Estate,1988-11-30
+C0498,Consumer Staples,1960-06-30
+C0499,Health Care,1963-12-31
+C0500,Materials,1963-11-30
+C0501,Communication Services,1964-10-31
+C0502,Financials,2016-09-30
+C0503,Industrials,1969-02-28
+C0504,Industrials,1966-07-31
+C0505,Health Care,1969-07-31
+C0506,Consumer Staples,1971-08-31
+C0507,Health Care,2007-07-31
+C0508,Consumer Discretionary,1964-08-31
+C0509,Health Care,1958-09-30
+C0510,Communication Services,1979-05-31
+C0511,Industrials,1995-06-30
+C0512,Health Care,2019-03-31
+C0513,Consumer Staples,1978-10-31
+C0514,Industrials,1973-07-31
+C0515,Industrials,1989-08-31
+C0516,Financials,1981-07-31
+C0517,Financials,2000-10-31
+C0518,Consumer Discretionary,2010-05-31
+C0519,Financials,2016-03-31
+C0520,Information Technology,1994-07-31
+C0521,Consumer Staples,1956-11-30
+C0522,Utilities,1978-09-30
+C0523,Financials,1995-08-31
+C0524,Industrials,2010-10-31
+C0525,Health Care,1979-04-30
+C0526,Health Care,1967-01-31
+C0527,Consumer Discretionary,1968-01-31
+C0528,Consumer Discretionary,2008-01-31
+C0529,Industrials,1994-12-31
+C0530,Consumer Discretionary,2001-06-30
+C0531,Utilities,1950-10-31
+C0532,Industrials,2001-03-31
+C0533,Information Technology,1999-01-31
+C0534,Information Technology,1957-01-31
+C0535,Information Technology,1994-05-31
+C0536,Information Technology,2013-08-31
+C0537,Information Technology,1956-04-30
+C0538,Financials,1954-02-28
+C0539,Information Technology,2001-10-31
+C0540,Materials,1966-05-31
+C0541,Information Technology,2004-08-31
+C0542,Financials,1950-05-31
+C0543,Communication Services,1999-06-30
+C0544,Industrials,2011-04-30
+C0545,Financials,1992-03-31
+C0546,Health Care,1970-09-30
+C0547,Consumer Discretionary,2002-05-31
+C0548,Industrials,1959-09-30
+C0549,Real Estate,1988-07-31
+C0550,Financials,1978-04-30
+C0551,Utilities,1968-06-30
+C0552,Energy,2011-10-31
+C0553,Materials,2019-07-31
+C0554,Financials,2002-06-30
+C0555,Information Technology,1998-09-30
+C0556,Real Estate,2018-08-31
+C0557,Information Technology,2005-10-31
+C0558,Consumer Staples,1984-04-30
+C0559,Industrials,1986-01-31
+C0560,Consumer Staples,1983-06-30
+C0561,Information Technology,1999-10-31
+C0562,Health Care,1953-12-31
+C0563,Financials,1974-12-31
+C0564,Consumer Discretionary,1959-05-31
+C0565,Industrials,1982-10-31
+C0566,Consumer Discretionary,2006-02-28
+C0567,Communication Services,2012-04-30
+C0568,Health Care,2011-01-31
+C0569,Consumer Staples,1979-08-31
+C0570,Consumer Discretionary,1982-11-30
+C0571,Financials,1970-03-31
+C0572,Consumer Discretionary,2019-03-31
+C0573,Communication Services,1993-08-31
+C0574,Communication Services,2011-05-31
+C0575,Consumer Staples,1974-09-30
+C0576,Consumer Discretionary,1993-03-31
+C0577,Consumer Staples,2007-04-30
+C0578,Industrials,1970-11-30
+C0579,Real Estate,1971-11-30
+C0580,Communication Services,2020-09-30
+C0581,Information Technology,2018-04-30
+C0582,Industrials,2012-10-31
+C0583,Information Technology,1993-07-31
+C0584,Health Care,2007-11-30
+C0585,Financials,1965-08-31
+C0586,Financials,1960-11-30
+C0587,Real Estate,1973-10-31
+C0588,Information Technology,1959-01-31
+C0589,Information Technology,1988-10-31
+C0590,Consumer Discretionary,2012-09-30
+C0591,Consumer Staples,1995-05-31
+C0592,Health Care,2002-10-31
+C0593,Consumer Discretionary,1975-07-31
+C0594,Financials,1981-06-30
+C0595,Information Technology,1951-08-31
+C0596,Energy,2013-05-31
+C0597,Information Technology,1961-09-30
+C0598,Financials,2009-09-30
+C0599,Information Technology,2013-12-31
+C0600,Communication Services,1979-04-30
+C0601,Health Care,2013-05-31
+C0602,Financials,1963-04-30
+C0603,Financials,1965-10-31
+C0604,Financials,2006-01-31
+C0605,Information Technology,1979-04-30
+C0606,Health Care,2012-05-31
+C0607,Health Care,1982-11-30
+C0608,Consumer Staples,1979-04-30
+C0609,Materials,1989-04-30
+C0610,Communication Services,2020-11-30
+C0611,Financials,2014-08-31
+C0612,Consumer Staples,1958-11-30
+C0613,Communication Services,2011-11-30
+C0614,Information Technology,2013-12-31
+C0615,Financials,1963-01-31
+C0616,Materials,1990-03-31
+C0617,Health Care,2015-12-31
+C0618,Information Technology,2018-07-31
+C0619,Communication Services,1960-12-31
+C0620,Communication Services,1985-09-30
+C0621,Real Estate,2012-02-29
+C0622,Consumer Discretionary,1983-07-31
+C0623,Financials,1975-05-31
+C0624,Communication Services,2020-12-31
+C0625,Information Technology,1983-08-31
+C0626,Utilities,2016-02-29
+C0627,Health Care,1998-12-31
+C0628,Information Technology,1976-03-31
+C0629,Communication Services,1977-11-30
+C0630,Communication Services,1957-07-31
+C0631,Financials,1977-09-30
+C0632,Energy,2006-02-28
+C0633,Information Technology,2003-12-31
+C0634,Health Care,1998-02-28
+C0635,Information Technology,1955-10-31
+C0636,Materials,1988-02-29
+C0637,Consumer Discretionary,1966-03-31
+C0638,Consumer Discretionary,2001-04-30
+C0639,Financials,1966-10-31
+C0640,Information Technology,1999-06-30
+C0641,Information Technology,2000-05-31
+C0642,Real Estate,2014-01-31
+C0643,Information Technology,1980-04-30
+C0644,Financials,1971-01-31
+C0645,Communication Services,2008-05-31
+C0646,Consumer Staples,2020-12-31
+C0647,Communication Services,1991-08-31
+C0648,Consumer Staples,1952-06-30
+C0649,Health Care,1953-02-28
+C0650,Utilities,1953-11-30
+C0651,Financials,1972-08-31
+C0652,Financials,1994-12-31
+C0653,Information Technology,1975-02-28
+C0654,Utilities,1971-12-31
+C0655,Information Technology,1970-12-31
+C0656,Information Technology,2006-07-31
+C0657,Information Technology,1977-02-28
+C0658,Consumer Staples,1968-12-31
+C0659,Health Care,2012-07-31
+C0660,Consumer Discretionary,1974-08-31
+C0661,Materials,2009-11-30
+C0662,Utilities,2012-09-30
+C0663,Industrials,1988-07-31
+C0664,Materials,1984-02-29
+C0665,Materials,1970-04-30
+C0666,Information Technology,1992-07-31
+C0667,Information Technology,1978-04-30
+C0668,Consumer Discretionary,1961-12-31
+C0669,Information Technology,1977-02-28
+C0670,Utilities,1992-12-31
+C0671,Industrials,2018-10-31
+C0672,Health Care,2017-12-31
+C0673,Consumer Discretionary,1970-10-31
+C0674,Consumer Discretionary,1999-06-30
+C0675,Information Technology,1994-09-30
+C0676,Information Technology,2018-10-31
+C0677,Industrials,1981-11-30
+C0678,Financials,1980-06-30
+C0679,Industrials,1958-11-30
+C0680,Health Care,1962-04-30
+C0681,Utilities,1993-03-31
+C0682,Information Technology,1998-09-30
+C0683,Health Care,1985-11-30
+C0684,Financials,1950-09-30
+C0685,Consumer Discretionary,2003-11-30
+C0686,Consumer Staples,2005-06-30
+C0687,Communication Services,2000-01-31
+C0688,Health Care,1973-01-31
+C0689,Communication Services,1977-03-31
+C0690,Industrials,2005-02-28
+C0691,Health Care,2007-11-30
+C0692,Consumer Discretionary,1972-06-30
+C0693,Industrials,1998-04-30
+C0694,Industrials,1967-02-28
+C0695,Consumer Staples,1974-10-31
+C0696,Consumer Discretionary,2014-01-31
+C0697,Utilities,1964-06-30
+C0698,Energy,1966-04-30
+C0699,Information Technology,1999-02-28
+C0700,Energy,1973-07-31
+C0701,Utilities,2009-09-30
+C0702,Information Technology,1979-07-31
+C0703,Consumer Staples,1965-08-31
+C0704,Information Technology,1982-11-30
+C0705,Utilities,1994-09-30
+C0706,Consumer Staples,2006-07-31
+C0707,Industrials,2011-05-31
+C0708,Materials,1980-09-30
+C0709,Consumer Discretionary,2011-06-30
+C0710,Information Technology,1956-03-31
+C0711,Industrials,1990-08-31
+C0712,Information Technology,1993-03-31
+C0713,Financials,1966-04-30
+C0714,Information Technology,1995-08-31
+C0715,Utilities,1981-01-31
+C0716,Information Technology,2000-07-31
+C0717,Financials,2015-03-31
+C0718,Financials,1974-03-31
+C0719,Energy,1975-11-30
+C0720,Materials,1965-06-30
+C0721,Energy,1961-12-31
+C0722,Financials,2008-02-29
+C0723,Information Technology,1980-11-30
+C0724,Industrials,2011-02-28
+C0725,Financials,2001-04-30
+C0726,Communication Services,1968-06-30
+C0727,Information Technology,1951-10-31
+C0728,Information Technology,1979-02-28
+C0729,Health Care,2010-01-31
+C0730,Health Care,1982-10-31
+C0731,Health Care,2014-10-31
+C0732,Financials,2010-12-31
+C0733,Information Technology,1967-07-31
+C0734,Communication Services,2004-01-31
+C0735,Financials,2008-01-31
+C0736,Financials,1985-10-31
+C0737,Industrials,1954-12-31
+C0738,Information Technology,2000-03-31
+C0739,Materials,1980-05-31
+C0740,Consumer Staples,1984-07-31
+C0741,Industrials,1965-02-28
+C0742,Consumer Staples,1961-10-31
+C0743,Consumer Discretionary,1989-06-30
+C0744,Consumer Discretionary,2001-11-30
+C0745,Consumer Discretionary,1988-08-31
+C0746,Financials,1974-09-30
+C0747,Consumer Staples,1956-06-30
+C0748,Health Care,2015-11-30
+C0749,Materials,2020-01-31
+C0750,Health Care,1961-11-30
+C0751,Energy,2005-09-30
+C0752,Financials,1991-04-30
+C0753,Utilities,1973-05-31
+C0754,Financials,1957-09-30
+C0755,Financials,1964-12-31
+C0756,Financials,1979-09-30
+C0757,Information Technology,2012-07-31
+C0758,Utilities,1969-09-30
+C0759,Information Technology,1955-09-30
+C0760,Health Care,1987-08-31
+C0761,Industrials,1980-01-31
+C0762,Communication Services,1985-11-30
+C0763,Information Technology,1960-01-31
+C0764,Consumer Discretionary,1955-11-30
+C0765,Information Technology,1998-08-31
+C0766,Health Care,2017-03-31
+C0767,Information Technology,1952-06-30
+C0768,Materials,2012-07-31
+C0769,Health Care,1988-02-29
+C0770,Information Technology,2015-06-30
+C0771,Information Technology,2000-06-30
+C0772,Industrials,1975-01-31
+C0773,Information Technology,1976-02-29
+C0774,Financials,1982-03-31
+C0775,Consumer Discretionary,2012-02-29
+C0776,Consumer Staples,2015-05-31
+C0777,Industrials,1979-04-30
+C0778,Information Technology,2012-07-31
+C0779,Energy,1953-01-31
+C0780,Utilities,1973-01-31
+C0781,Industrials,2012-08-31
+C0782,Health Care,2019-02-28
+C0783,Consumer Staples,1961-08-31
+C0784,Health Care,2004-06-30
+C0785,Energy,2005-04-30
+C0786,Industrials,1979-03-31
+C0787,Information Technology,2002-09-30
+C0788,Health Care,1956-03-31
+C0789,Financials,1967-12-31
+C0790,Energy,2015-12-31
+C0791,Financials,1985-12-31
+C0792,Health Care,2011-07-31
+C0793,Financials,2015-09-30
+C0794,Information Technology,1959-11-30
+C0795,Industrials,1993-09-30
+C0796,Information Technology,2014-09-30
+C0797,Utilities,1989-07-31
+C0798,Health Care,2016-02-29
+C0799,Health Care,2007-04-30
+C0800,Financials,2007-11-30
+C0801,Consumer Discretionary,1981-07-31
+C0802,Financials,1960-04-30
+C0803,Information Technology,1971-05-31
+C0804,Information Technology,1983-11-30
+C0805,Health Care,2013-12-31
+C0806,Industrials,1999-08-31
+C0807,Health Care,1972-09-30
+C0808,Consumer Staples,2013-12-31
+C0809,Energy,2015-02-28
+C0810,Consumer Discretionary,1956-07-31
+C0811,Utilities,1960-08-31
+C0812,Information Technology,1967-10-31
+C0813,Financials,2006-06-30
+C0814,Communication Services,2000-12-31
+C0815,Energy,2011-02-28
+C0816,Health Care,2013-06-30
+C0817,Health Care,1976-12-31
+C0818,Information Technology,1999-10-31
+C0819,Communication Services,1998-05-31
+C0820,Health Care,2010-12-31
+C0821,Health Care,2016-07-31
+C0822,Consumer Discretionary,1959-07-31
+C0823,Financials,1953-06-30
+C0824,Information Technology,2007-10-31
+C0825,Information Technology,2017-12-31
+C0826,Information Technology,1952-07-31
+C0827,Industrials,1967-11-30
+C0828,Information Technology,1953-12-31
+C0829,Energy,1971-01-31
+C0830,Real Estate,1971-09-30
+C0831,Consumer Discretionary,1988-03-31
+C0832,Health Care,1965-12-31
+C0833,Health Care,1994-02-28
+C0834,Energy,2020-09-30
+C0835,Consumer Discretionary,1994-08-31
+C0836,Industrials,1990-08-31
+C0837,Utilities,2005-08-31
+C0838,Information Technology,2000-09-30
+C0839,Financials,1958-12-31
+C0840,Consumer Discretionary,1999-04-30
+C0841,Communication Services,1987-08-31
+C0842,Materials,2014-07-31
+C0843,Consumer Discretionary,2001-05-31
+C0844,Information Technology,2014-10-31
+C0845,Health Care,2005-11-30
+C0846,Information Technology,2000-08-31
+C0847,Industrials,1952-08-31
+C0848,Communication Services,1983-05-31
+C0849,Communication Services,2020-12-31
+C0850,Health Care,1966-01-31
+C0851,Materials,1970-04-30
+C0852,Health Care,2012-04-30
+C0853,Industrials,1979-09-30
+C0854,Financials,2012-08-31
+C0855,Industrials,2017-06-30
+C0856,Health Care,1953-06-30
+C0857,Consumer Staples,1987-12-31
+C0858,Industrials,1960-02-29
+C0859,Health Care,2010-10-31
+C0860,Energy,1990-02-28
+C0861,Energy,2009-01-31
+C0862,Consumer Staples,1983-10-31
+C0863,Industrials,2015-03-31
+C0864,Consumer Staples,1989-10-31
+C0865,Materials,1964-05-31
+C0866,Consumer Staples,1992-11-30
+C0867,Information Technology,1964-08-31
+C0868,Health Care,2013-08-31
+C0869,Information Technology,2005-08-31
+C0870,Communication Services,2000-02-29
+C0871,Industrials,2013-02-28
+C0872,Industrials,1960-11-30
+C0873,Consumer Discretionary,1993-03-31
+C0874,Information Technology,2000-08-31
+C0875,Industrials,2008-07-31
+C0876,Consumer Discretionary,1957-10-31
+C0877,Real Estate,1995-05-31
+C0878,Financials,2017-05-31
+C0879,Information Technology,1970-07-31
+C0880,Information Technology,1954-10-31
+C0881,Information Technology,2015-03-31
+C0882,Industrials,2018-05-31
+C0883,Materials,1980-10-31
+C0884,Financials,1973-05-31
+C0885,Consumer Discretionary,1990-07-31
+C0886,Information Technology,1999-12-31
+C0887,Consumer Discretionary,2006-01-31
+C0888,Consumer Discretionary,2007-05-31
+C0889,Financials,1980-06-30
+C0890,Industrials,2010-01-31
+C0891,Industrials,1992-12-31
+C0892,Industrials,1956-01-31
+C0893,Energy,1992-06-30
+C0894,Financials,1966-10-31
+C0895,Health Care,2014-04-30
+C0896,Utilities,1971-10-31
+C0897,Industrials,1966-10-31
+C0898,Industrials,1974-11-30
+C0899,Consumer Discretionary,1957-01-31
+C0900,Financials,2004-04-30
+C0901,Information Technology,2011-10-31
+C0902,Energy,1955-02-28
+C0903,Financials,1981-10-31
+C0904,Consumer Discretionary,1977-06-30
+C0905,Materials,1978-08-31
+C0906,Health Care,2004-07-31
+C0907,Financials,1968-12-31
+C0908,Communication Services,1970-02-28
+C0909,Information Technology,1998-12-31
+C0910,Consumer Discretionary,1954-10-31
+C0911,Information Technology,1976-10-31
+C0912,Utilities,1993-03-31
+C0913,Utilities,2010-11-30
+C0914,Information Technology,1974-05-31
+C0915,Financials,1966-08-31
+C0916,Information Technology,2010-11-30
+C0917,Financials,1965-02-28
+C0918,Information Technology,2020-10-31
+C0919,Health Care,1988-12-31
+C0920,Financials,1993-11-30
+C0921,Industrials,1973-06-30
+C0922,Information Technology,1954-07-31
+C0923,Information Technology,1990-03-31
+C0924,Consumer Discretionary,1966-11-30
+C0925,Information Technology,1976-04-30
+C0926,Information Technology,1952-09-30
+C0927,Industrials,2014-04-30
+C0928,Consumer Discretionary,2001-09-30
+C0929,Energy,2007-01-31
+C0930,Health Care,1993-09-30
+C0931,Information Technology,2009-04-30
+C0932,Health Care,2012-03-31
+C0933,Consumer Discretionary,2004-11-30
+C0934,Consumer Discretionary,1952-01-31
+C0935,Consumer Discretionary,2013-03-31
+C0936,Communication Services,2015-05-31
+C0937,Consumer Discretionary,1992-07-31
+C0938,Health Care,1953-11-30
+C0939,Consumer Staples,1980-01-31
+C0940,Information Technology,2011-05-31
+C0941,Real Estate,2006-04-30
+C0942,Consumer Staples,1988-12-31
+C0943,Health Care,1990-03-31
+C0944,Industrials,2008-09-30
+C0945,Health Care,1976-04-30
+C0946,Consumer Discretionary,1961-07-31
+C0947,Communication Services,1969-12-31
+C0948,Health Care,1999-08-31
+C0949,Industrials,2008-09-30
+C0950,Information Technology,1958-05-31
+C0951,Consumer Discretionary,1981-03-31
+C0952,Industrials,1979-11-30
+C0953,Health Care,1999-04-30
+C0954,Materials,1965-01-31
+C0955,Communication Services,2018-09-30
+C0956,Health Care,2014-03-31
+C0957,Health Care,2003-12-31
+C0958,Consumer Discretionary,2018-12-31
+C0959,Materials,1986-07-31
+C0960,Communication Services,2020-12-31
+C0961,Utilities,2007-09-30
+C0962,Communication Services,1965-12-31
+C0963,Consumer Discretionary,1999-01-31
+C0964,Communication Services,1975-11-30
+C0965,Consumer Discretionary,1963-05-31
+C0966,Information Technology,2004-06-30
+C0967,Information Technology,1999-07-31
+C0968,Consumer Discretionary,1998-03-31
+C0969,Energy,1978-12-31
+C0970,Materials,1980-03-31
+C0971,Financials,1971-02-28
+C0972,Health Care,1983-10-31
+C0973,Industrials,1998-06-30
+C0974,Health Care,2017-11-30
+C0975,Materials,1992-01-31
+C0976,Health Care,2003-03-31
+C0977,Financials,2012-11-30
+C0978,Financials,2000-03-31
+C0979,Energy,1999-03-31
+C0980,Health Care,2014-08-31
+C0981,Financials,1973-06-30
+C0982,Real Estate,1965-06-30
+C0983,Utilities,1988-08-31
+C0984,Financials,1982-12-31
+C0985,Industrials,1979-11-30
+C0986,Consumer Discretionary,2012-08-31
+C0987,Consumer Discretionary,2015-08-31
+C0988,Consumer Staples,1991-03-31
+C0989,Health Care,1967-07-31
+C0990,Financials,2007-03-31
+C0991,Communication Services,2000-07-31
+C0992,Consumer Discretionary,1965-02-28
+C0993,Industrials,1971-06-30
+C0994,Financials,1986-02-28
+C0995,Utilities,2010-07-31
+C0996,Materials,1962-11-30
+C0997,Energy,2002-12-31
+C0998,Industrials,1954-06-30
+C0999,Consumer Discretionary,1973-09-30
+C1000,Information Technology,2015-10-31
+C1001,Utilities,1989-11-30
+C1002,Consumer Discretionary,2000-12-31
+C1003,Utilities,1960-06-30
+C1004,Health Care,2019-06-30
+C1005,Information Technology,1962-09-30
+C1006,Consumer Discretionary,2006-09-30
+C1007,Information Technology,1977-04-30
+C1008,Consumer Discretionary,2013-04-30
+C1009,Health Care,2005-09-30
+C1010,Health Care,1959-01-31
+C1011,Utilities,1963-01-31
+C1012,Consumer Discretionary,2019-06-30
+C1013,Information Technology,1958-09-30
+C1014,Health Care,1991-08-31
+C1015,Consumer Discretionary,1975-07-31
+C1016,Information Technology,1954-11-30
+C1017,Consumer Staples,1957-12-31
+C1018,Energy,2002-06-30
+C1019,Industrials,1958-02-28
+C1020,Consumer Discretionary,1952-01-31
+C1021,Health Care,2010-05-31
+C1022,Information Technology,1998-12-31
+C1023,Energy,1978-02-28
+C1024,Materials,1958-08-31
+C1025,Consumer Staples,1974-04-30
+C1026,Information Technology,2004-03-31
+C1027,Health Care,1974-02-28
+C1028,Consumer Staples,1960-06-30
+C1029,Consumer Staples,1986-10-31
+C1030,Industrials,1956-02-29
+C1031,Industrials,1984-09-30
+C1032,Information Technology,2019-06-30
+C1033,Financials,1985-03-31
+C1034,Industrials,2010-04-30
+C1035,Industrials,1992-11-30
+C1036,Consumer Discretionary,1962-10-31
+C1037,Consumer Staples,1964-11-30
+C1038,Utilities,1968-03-31
+C1039,Industrials,1950-09-30
+C1040,Information Technology,1998-03-31
+C1041,Financials,2014-02-28
+C1042,Information Technology,1953-01-31
+C1043,Financials,1983-06-30
+C1044,Information Technology,1959-03-31
+C1045,Communication Services,2019-01-31
+C1046,Utilities,2014-10-31
+C1047,Financials,2011-05-31
+C1048,Utilities,1960-02-29
+C1049,Information Technology,1998-10-31
+C1050,Information Technology,2001-12-31
+C1051,Health Care,1972-02-29
+C1052,Utilities,2007-08-31
+C1053,Financials,1952-07-31
+C1054,Utilities,1981-03-31
+C1055,Materials,1973-09-30
+C1056,Information Technology,2013-08-31
+C1057,Information Technology,1983-06-30
+C1058,Health Care,2013-12-31
+C1059,Information Technology,1965-12-31
+C1060,Health Care,1995-12-31
+C1061,Utilities,1963-09-30
+C1062,Energy,1968-11-30
+C1063,Materials,1970-12-31
+C1064,Consumer Discretionary,1964-06-30
+C1065,Energy,1995-02-28
+C1066,Energy,1961-10-31
+C1067,Consumer Discretionary,2006-10-31
+C1068,Financials,2011-03-31
+C1069,Health Care,1954-05-31
+C1070,Consumer Discretionary,1956-06-30
+C1071,Consumer Discretionary,1952-12-31
+C1072,Utilities,1982-10-31
+C1073,Information Technology,2020-07-31
+C1074,Communication Services,2005-11-30
+C1075,Consumer Discretionary,2003-04-30
+C1076,Consumer Discretionary,1981-06-30
+C1077,Consumer Discretionary,1982-05-31
+C1078,Information Technology,2005-08-31
+C1079,Materials,1968-05-31
+C1080,Consumer Staples,2020-07-31
+C1081,Information Technology,1988-06-30
+C1082,Communication Services,2016-02-29
+C1083,Energy,1965-11-30
+C1084,Consumer Discretionary,1964-11-30
+C1085,Real Estate,1976-01-31
+C1086,Health Care,1991-03-31
+C1087,Information Technology,2015-12-31
+C1088,Utilities,2006-07-31
+C1089,Health Care,1952-01-31
+C1090,Information Technology,1978-01-31
+C1091,Energy,1978-03-31
+C1092,Information Technology,2017-02-28
+C1093,Health Care,2013-01-31
+C1094,Information Technology,1967-11-30
+C1095,Consumer Discretionary,1969-02-28
+C1096,Real Estate,1957-02-28
+C1097,Consumer Staples,1975-01-31
+C1098,Consumer Discretionary,2011-02-28
+C1099,Information Technology,1975-09-30
+C1100,Information Technology,1964-09-30
+C1101,Utilities,1950-05-31
+C1102,Industrials,2007-08-31
+C1103,Financials,2013-11-30
+C1104,Consumer Discretionary,1991-06-30
+C1105,Information Technology,1989-05-31
+C1106,Information Technology,1982-02-28
+C1107,Consumer Discretionary,2004-01-31
+C1108,Industrials,2000-05-31
+C1109,Consumer Staples,1985-12-31
+C1110,Information Technology,2014-04-30
+C1111,Communication Services,2008-07-31
+C1112,Health Care,1975-10-31
+C1113,Financials,1960-06-30
+C1114,Consumer Discretionary,2019-11-30
+C1115,Industrials,1950-04-30
+C1116,Financials,1975-04-30
+C1117,Consumer Staples,1950-05-31
+C1118,Health Care,1982-04-30
+C1119,Real Estate,1962-01-31
+C1120,Information Technology,2006-01-31
+C1121,Financials,1969-09-30
+C1122,Health Care,1964-08-31
+C1123,Health Care,1974-06-30
+C1124,Health Care,2012-01-31
+C1125,Financials,1983-01-31
+C1126,Communication Services,1956-03-31
