@@ -3,11 +3,11 @@ signals.py - step 1 of the project: build the signals and test which ones predic
 
 Put this file next to fp_engine.py and the data/ folder, then run:
 
-    python signals.py            # build all 9 signals and test them on the research period
-    python signals.py --check    # also prove that no signal uses future data
+    python signals.py            # build all 24 signals and test them on the research period
+    python signals.py --check    # also check sampled dates for look-ahead
 
 What it does:
-  1. Builds 9 signals. Each is a "panel": rows = month-ends, columns = companies,
+  1. Builds 24 signals. Each is a "panel": rows = month-ends, columns = companies,
      higher value = we expect higher returns. Row t uses only information known at month-end t.
   2. Tests each one on the RESEARCH period: monthly IC, top-minus-bottom quintile return, t-stats.
   3. Saves a results table (research_summary.csv) and adds every test to signal_log.csv.
@@ -80,6 +80,7 @@ def fundamentals_panels(data):
     # Trailing twelve months = latest 4 quarters added up (all 4 must be there)
     f["ttm_earnings"] = g["earnings"].transform(lambda x: x.rolling(4, min_periods=4).sum())
     f["ttm_sales"] = g["sales"].transform(lambda x: x.rolling(4, min_periods=4).sum())
+    f["ttm_cash_flow"] = g["operating_cash_flow"].transform(lambda x: x.rolling(4, min_periods=4).sum())
     # Asset growth over the last year (4 quarters back)
     f["asset_growth"] = f["total_assets"] / g["total_assets"].shift(4) - 1
 
@@ -90,7 +91,7 @@ def fundamentals_panels(data):
 
     months = month_ends(data)
     panels = {}
-    for col in ["ttm_earnings", "ttm_sales", "book_equity", "total_assets", "asset_growth"]:
+    for col in ["ttm_earnings", "ttm_sales", "ttm_cash_flow", "book_equity", "total_assets", "asset_growth"]:
         p = f.pivot(index="known_at", columns="company_id", values=col)
         p = p.reindex(p.index.union(months)).sort_index()
         p = p.ffill(limit=STALE_MONTHS)
@@ -98,7 +99,7 @@ def fundamentals_panels(data):
     return panels
 
 
-# ---------- the nine signals ----------
+# ---------- the twenty-four signals ----------
 # Value
 
 def earnings_yield(data, fp=None):
@@ -180,6 +181,38 @@ def web_traffic(data):
     return np.log(W / W.shift(3))
 
 
+def cash_flow_yield(data, fp=None):
+    """Trailing reported operating cash flow / market cap. Cash-generating cheap firms may outperform."""
+    fp = fp or fundamentals_panels(data)
+    cap = market_cap_panel(data).reindex(month_ends(data))
+    return fp["ttm_cash_flow"] / cap.where(cap > 0)
+
+
+def forward_earnings_yield(data):
+    """Current consensus forecast / market cap. Expected profits may be underpriced."""
+    e = data["estimates"].copy()
+    e.loc[e["n_analysts"] == 0, "earnings_forecast_12m"] = np.nan
+    forecast = e.pivot(index="date", columns="company_id", values="earnings_forecast_12m").sort_index().reindex(month_ends(data))
+    cap = market_cap_panel(data).reindex(forecast.index)
+    return forecast / cap.where(cap > 0)
+
+
+def reversal_1m(data):
+    """Negative latest completed monthly return. Temporary price pressure may reverse."""
+    return -returns_panel(data)
+
+
+def additional_signals(data, fp=None):
+    """Fixed batch of additional research candidates, including unsuccessful trials."""
+    fp = fp or fundamentals_panels(data)
+    r = returns_panel(data)
+    c = market_cap_panel(data).where(lambda x: x > 0)
+    e = data['estimates']
+    F = e.assign(earnings_forecast_12m=e.earnings_forecast_12m.where(e.n_analysts > 0)).pivot(index='date', columns='company_id', values='earnings_forecast_12m').reindex(r.index)
+    candidates = {'momentum_6_1':np.expm1(np.log1p(r).shift(1).rolling(5).sum()),'revision_1m':(F-F.shift(1))/c,'cash_flow_roa':fp['ttm_cash_flow']/fp['total_assets'].where(lambda x:x>0),'roe':fp['ttm_earnings']/fp['book_equity'].where(lambda x:x>0),'cash_flow_to_equity':fp['ttm_cash_flow']/fp['book_equity'].where(lambda x:x>0),'small_size':-np.log(c),'earnings_growth':(fp['ttm_earnings']-fp['ttm_earnings'].shift(12))/fp['ttm_earnings'].shift(12).abs().replace(0,np.nan),'forward_roa':F/fp['total_assets'].where(lambda x:x>0),'forward_roe':F/fp['book_equity'].where(lambda x:x>0),'forecast_growth':(F-fp['ttm_earnings'])/c,'cash_flow_growth':(fp['ttm_cash_flow']-fp['ttm_cash_flow'].shift(12))/c,'momentum_3_1':np.expm1(np.log1p(r).shift(1).rolling(2).sum())}
+    return {name: panel.replace([np.inf, -np.inf], np.nan) for name, panel in candidates.items()}
+
+
 def all_signals(data):
     """Build every signal once (fundamentals are shared to save time)."""
     fp = fundamentals_panels(data)
@@ -193,6 +226,10 @@ def all_signals(data):
         "low_volatility": low_volatility(data),
         "analyst_revisions": analyst_revisions(data),
         "web_traffic": web_traffic(data),
+        "cash_flow_yield": cash_flow_yield(data, fp),
+        "forward_earnings_yield": forward_earnings_yield(data),
+        "reversal_1m": reversal_1m(data),
+        **additional_signals(data, fp),
     }
 
 
@@ -279,7 +316,7 @@ def evaluate(name, signal, data, period="research", variant="main", note="", log
     dates = signal.index[(signal.index >= start) & (signal.index <= end)]
     m = monthly_stats(signal, fwd, members, dates)
 
-    # How much the signal changes month to month (high = more trading = more cost)
+    # How much the signal changes month to month (high = more persistent rankings, potentially lower turnover)
     autocorr = []
     for i in range(1, len(dates)):
         a = signal.loc[dates[i - 1]]
@@ -318,16 +355,16 @@ def check_lookahead(data, full):
     it matches row t of the full-data signal. If it matches, row t used nothing after t."""
     import fp_engine
     all_ok = True
-    for t in pd.to_datetime(["2003-06-30", "2009-03-31", "2014-11-30", "2018-08-31"]):
+    for t in pd.to_datetime(["2003-06-30", "2009-03-31", "2014-11-30"]):
         cut = all_signals(fp_engine.cut_data(data, t))
         for name in full:
             a = full[name].loc[t]
-            b = cut[name].loc[t].reindex(a.index)
+            b = cut[name].reindex(index=[t], columns=a.index).loc[t]
             same = np.allclose(a.fillna(-999), b.fillna(-999), rtol=1e-9)
             if not same:
                 all_ok = False
                 print(f"LOOK-AHEAD: {name} at {t.date()} does not match")
-    print("Look-ahead check: " + ("passed, no future data used." if all_ok else "FAILED, see above."))
+    print("Look-ahead check: " + ("passed at sampled dates." if all_ok else "FAILED, see above."))
 
 
 if __name__ == "__main__":
@@ -335,15 +372,24 @@ if __name__ == "__main__":
     import fp_engine
 
     data = fp_engine.load_data(os.path.join(HERE, "data"))
+    data = fp_engine.cut_data(data, pd.Timestamp("2014-12-31"))
     sigs = all_signals(data)
 
+    additional_signals_names = set(additional_signals(data))
     results = []
+    monthly_results = []
     for name, panel in sigs.items():
-        res, monthly = evaluate(name, panel, data, period="research")
+        res, monthly = evaluate(name, panel, data, period="research",
+                                variant="earnings_clean_v2" if name in {"earnings_yield", "roa"} else ("ic_batch" if name in additional_signals_names else "main"))
         results.append(res)
+        monthly_results.append(monthly.assign(signal=name).reset_index())
 
     table = pd.DataFrame(results).drop(columns=["note", "run_at", "period", "variant"])
-    table = table.set_index("signal").round(3)
+    table["passes_threshold"] = (table["ic_t"] > 3)
+    print("Passing signals:", table.loc[table["passes_threshold"], "signal"].tolist())
+    print("Signals evaluated this run:", len(table))
+    pd.concat(monthly_results, ignore_index=True).to_csv(os.path.join(HERE, "monthly_research.csv"), index=False)
+    table = table.set_index("signal")
     table.to_csv(os.path.join(HERE, "research_summary.csv"))
 
     pd.set_option("display.width", 200)
