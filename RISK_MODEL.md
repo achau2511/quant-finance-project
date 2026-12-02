@@ -8,14 +8,15 @@ per month, so 60 months add under 2 s to the sealed-test run.
 ## 1. Quick start, inside `build_portfolio`
 
 ```python
+import alpha
 import risk_model
 
 def build_portfolio(data, date, current_weights):
     bench = data["benchmark"]
     w_b = bench.loc[bench["date"] == date].set_index("company_id")["weight"]
 
-    score = ...                                   # the alpha model's score at `date` (Series by company_id)
-    rm = risk_model.build(data, date, alpha_score=score)
+    a_vec = alpha.alpha(data, date)               # Justin's alpha: IC x vol x score, monthly units
+    rm = risk_model.build(data, date, alpha_score=a_vec)
 
     Sigma = rm.cov()                              # DataFrame, members x members, MONTHLY covariance
     # ... optimise w (index = w_b.index) ...
@@ -76,11 +77,12 @@ built to 5% predicted TE:
 | model | realised TE | bias (1 = right) |
 |---|---|---|
 | PCA only | 12–16% | 2.5–3.2 |
-| PCA + alpha factor | 5.7–7.6% | 1.15–1.5 |
+| PCA + alpha factor (`alpha.alpha`), final K = 5, window = 120 | 5.65% | 1.13 |
 
-The alpha factor takes the score, standardises it across members (missing → 0, capped at ±3), and estimates
-its risk from past residual returns. Scale doesn't matter (z-score or α in % both work); **the direction does**.
-If you optimise on α = IC × vol × score, pass α or the score itself, but never a different signal mix.
+The alpha factor takes what you pass, standardises it across members (missing → 0, capped at ±3), and
+estimates its risk from past residual returns. Scale doesn't matter; **the direction does**.
+So pass `alpha.alpha(data, date)`, **not** `alpha.score(...)`: α = IC × vol × score multiplies each stock by
+its own volatility, so it points in a different direction from the score (correlation about 0.9).
 
 Even with the alpha factor, a very aggressive (unconstrained) optimiser still realises a bit above target.
 Your long-only and position limits should close most of that gap; the backtest's realised TE is the final check.
@@ -88,8 +90,8 @@ Your long-only and position limits should close most of that gap; the backtest's
 ## 4. One note
 
 **Don't hard-code `k` or `window`.** Call `risk_model.build(data, date, alpha_score=...)` with the defaults.
-`K` and `WINDOW` at the top of `risk_model.py` are still placeholders (5 and 60). I will set them once the
-real alpha score exists and the grid is re-run, and your code will pick them up automatically.
+They are now final: `K = 5` factors, `WINDOW = 120` months, chosen on the research period with Justin's
+alpha (`python risk_research.py --alpha --ks 3 5 10 20 --windows 36 60 120`, results in `risk_summary_alpha.csv`).
 
 Once `strategy.py` runs, I'll do the predicted-vs-realised TE check on its actual holdings myself
 (by wrapping `build_portfolio`), so you don't need to log anything extra.

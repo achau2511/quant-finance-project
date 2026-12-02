@@ -32,9 +32,11 @@ How it is built at month-end t (only data dated on or before t is used):
 import numpy as np
 import pandas as pd
 
-# Chosen with risk_research.py (see risk_summary.csv); change them only together with that evidence.
+# Chosen with risk_research.py --alpha on the research period (risk_summary_alpha.csv); change them only
+# together with that evidence. 120 months was the best-calibrated window at every K; K = 5 balances the
+# optimised test portfolio (bias rises with K) against the signal tilts (K = 3 under-predicts momentum).
 K = 5           # number of statistical factors
-WINDOW = 60     # estimation window in months
+WINDOW = 120    # estimation window in months
 MIN_OBS = 24    # fewest months of returns for a company's own regression
 
 

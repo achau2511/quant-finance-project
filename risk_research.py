@@ -16,10 +16,10 @@ Every month t of the period, for every (window, K):
 
 Test portfolios (active weights = portfolio - benchmark):
   tilt_<signal>  benchmark tilted towards each of the team's five signals, w_b (1 + 0.5 z)
-  tilt_combo     the same with the equal-weight average of the five z-scores (closest to the strategy)
+  tilt_combo     the same with alpha.score (Justin's equal-weight composite of the five, closest to the strategy)
   random         five random +/-0.4% bets on 50 random members each month (tests specific risk)
   optimised      a = Sigma^-1 (alpha - c), scaled to 5% predicted TE: an unconstrained optimiser using
-                 the combined z-score as alpha. It leans on whatever risk the model under-estimates,
+                 alpha.alpha (IC x vol x score) as alpha. It leans on whatever risk the model under-estimates,
                  so it is the hardest test (HW5 Q3's lesson).
 
 Bias statistic = std( realised active return / predicted monthly TE ). Close to 1 = well calibrated;
@@ -41,6 +41,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import fp_engine as fe
+import alpha as am
 import risk_model as rmod
 import signals as sg
 
@@ -50,28 +51,6 @@ warnings.filterwarnings("ignore", message=".*encountered in matmul")
 TEAM_SIGNALS = ["momentum_3_1", "cash_flow_yield", "earnings_yield", "investment", "cash_flow_to_equity"]
 TARGET_TE = 0.05
 LOG_FILE = os.path.join(HERE, "risk_log.csv")
-
-
-def team_signal_panels(data):
-    fp = sg.fundamentals_panels(data)
-    extra = sg.additional_signals(data, fp)
-    return {
-        "momentum_3_1": extra["momentum_3_1"],
-        "cash_flow_yield": sg.cash_flow_yield(data, fp),
-        "earnings_yield": sg.earnings_yield(data, fp),
-        "investment": sg.investment(data, fp),
-        "cash_flow_to_equity": extra["cash_flow_to_equity"],
-    }
-
-
-def score(panel, t, members):
-    """Winsorised z-score across members at t; missing -> 0 (neutral); capped at +/-3."""
-    s = panel.loc[t].reindex(members) if t in panel.index else pd.Series(np.nan, index=members)
-    s = s.replace([np.inf, -np.inf], np.nan)
-    if s.notna().sum() < 50:
-        return pd.Series(0.0, index=members)
-    z = sg.zscore(sg.winsorize(s.dropna())).reindex(members)
-    return z.fillna(0.0).clip(-3, 3)
 
 
 def tilt(w_b, z):
@@ -112,7 +91,7 @@ def run_grid(data, dates, windows, ks, seed=4973, use_alpha=False):
     bw = {d: g.set_index("company_id")["weight"] for d, g in data["benchmark"].groupby("date")}
     months = list(R.index)
     nxt = {months[i]: months[i + 1] for i in range(len(months) - 1)}
-    sigs = team_signal_panels(data)
+    sigs = am.signal_panels(data)
     rng = np.random.default_rng(seed)
 
     rows, scree = [], []
@@ -125,9 +104,11 @@ def run_grid(data, dates, windows, ks, seed=4973, use_alpha=False):
         members = w_b.index
         r1 = R.loc[t1].reindex(members).fillna(0.0)
 
-        zs = {s: score(sigs[s], t, members) for s in TEAM_SIGNALS}
-        combo = sg.zscore(pd.concat(zs, axis=1).mean(axis=1)).fillna(0).clip(-3, 3)
-        fixed = {f"tilt_{s}": tilt(w_b, z) for s, z in zs.items()}
+        # the alpha model exactly as alpha.py builds it (same z-scores, composite and alpha)
+        zdf = am.signal_scores(sigs, members, t)
+        combo = am.combine(zdf)                                   # = alpha.score(data, t)
+        alpha_vec = am.IC_MODEL * am.volatility(data, t, members) * combo   # = alpha.alpha(data, t)
+        fixed = {f"tilt_{s}": tilt(w_b, zdf[s]) for s in TEAM_SIGNALS}
         fixed["tilt_combo"] = tilt(w_b, combo)
         randoms = []
         for _ in range(5):
@@ -138,13 +119,13 @@ def run_grid(data, dates, windows, ks, seed=4973, use_alpha=False):
 
         for win in windows:
             Rw = R.loc[R.index <= t].iloc[-win:]
-            models = rmod.fit(Rw, members, sector, ks, date=t, alpha_score=combo if use_alpha else None)
+            models = rmod.fit(Rw, members, sector, ks, date=t, alpha_score=alpha_vec if use_alpha else None)
             lam = models[ks[0]].lam
             scree.append({"rebalance_date": t, "window": win, "n_months": len(Rw),
                           **{f"PC{j + 1}": lam[j] / lam.sum() for j in range(min(20, len(lam)))}})
             for k, m in models.items():
                 ports = dict(fixed)
-                ports["optimised"] = optimised_active(m, combo)
+                ports["optimised"] = optimised_active(m, alpha_vec)
                 for name, a in ports.items():
                     rows.append({"rebalance_date": t, "month": t1, "window": win, "k": k, "portfolio": name,
                                  "n_months": m.n_months, "pred_te_m": np.sqrt(m.decompose(a)["risk_ann"] ** 2 / 12),
@@ -217,7 +198,7 @@ if __name__ == "__main__":
     p.add_argument("--windows", type=int, nargs="+", default=[36, 60, 120])
     p.add_argument("--dates", type=int, default=None, help="only the first N rebalance dates (smoke test)")
     p.add_argument("--practice", default=None)
-    p.add_argument("--alpha", action="store_true", help="add the alpha factor (equal-weight combo of the five signals)")
+    p.add_argument("--alpha", action="store_true", help="add the alpha factor (alpha.alpha, the score the optimiser maximises)")
     a = p.parse_args()
 
     data = fe.load_data(os.path.join(HERE, "data"))
