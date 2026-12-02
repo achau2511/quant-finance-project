@@ -66,8 +66,9 @@ def clean_fundamentals(f):
         bad = (ratio > 20) | (ratio < 1 / 20)
         f.loc[bad, col] = np.nan
 
-    ratio = size_vs_past(f, "earnings")
-    f.loc[ratio > 300, "earnings"] = np.nan
+    for col in ["earnings", "operating_cash_flow"]:
+        ratio = size_vs_past(f, col)
+        f.loc[ratio > 300, col] = np.nan
     return f
 
 
