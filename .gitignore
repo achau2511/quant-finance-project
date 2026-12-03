@@ -1,0 +1,13 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Backtest output: regenerate with the commands in README.md.
+# Only the final $1bn run is kept in the repo (the numbers on the slides).
+practice_results*.csv
+portfolio_diagnostics*.csv
+!practice_results_aum1e9.csv
+!portfolio_diagnostics_aum1e9.csv
