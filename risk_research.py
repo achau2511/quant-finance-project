@@ -7,7 +7,7 @@ predicted tracking error against the tracking error that actually turned up.
     python risk_research.py --ks 5 --windows 60     # a smaller grid
     python risk_research.py --alpha --ks 10 --windows 120   # with the alpha factor
     python risk_research.py --validation --ks 5 --windows 60   # ONCE, at the end, final choice only
-    python risk_research.py --practice practice_results.csv    # predicted vs realised TE of the real strategy
+    python risk_research.py --strategy                         # predicted vs realised TE of the strategy's own holdings
 
 Every month t of the period, for every (window, K):
   - build the model from data up to t only (risk_model.fit),
@@ -182,12 +182,65 @@ def run_checks(data):
     print("Checks: " + ("passed." if ok_all else "FAILED, see above."))
 
 
-def practice_check(path, data, k=rmod.K, window=rmod.WINDOW):
-    """Not needed until strategy.py exists: predicted TE of the strategy's own weights against realised.
-    Needs the strategy's monthly weights; practice_results.csv alone has only realised returns."""
-    m = pd.read_csv(path, parse_dates=["rebalance_date", "month"])
-    print(f"Realised TE of {os.path.basename(path)}: {100 * np.sqrt(12) * m['active_net'].std():.2f}% a year "
-          f"over {len(m)} months. For the predicted side, log rm.tracking_error(w - w_bench) inside build_portfolio.")
+def strategy_check(tag="aum1e9"):
+    """Predicted vs realised TE of the STRATEGY'S OWN holdings, from the final backtest's files
+    (run_portfolio.py --tag <tag>): predicted_te in portfolio_diagnostics_<tag>.csv is the risk model's
+    annualised TE of that month's active weights; the active return over the next month is in
+    practice_results_<tag>.csv. Nothing is re-run, so this takes seconds."""
+    diag = pd.read_csv(os.path.join(HERE, f"portfolio_diagnostics_{tag}.csv"), parse_dates=["date"])
+    res = pd.read_csv(os.path.join(HERE, f"practice_results_{tag}.csv"), parse_dates=["rebalance_date", "month"])
+    m = res.merge(diag[["date", "predicted_te"]], left_on="rebalance_date", right_on="date", how="inner")
+    m = m.sort_values("rebalance_date").reset_index(drop=True)
+    end_research = pd.Timestamp(sg.PERIODS["research"][1])
+    m["period"] = np.where(m["rebalance_date"] <= end_research, "research", "validation")
+    m["z"] = m["active_gross"] / (m["predicted_te"] / np.sqrt(12))      # realised / predicted, monthly
+    m["real_te_12m"] = m["active_gross"].rolling(12).std() * np.sqrt(12)  # trailing 12-month realised TE
+    m["pred_te_12m"] = np.sqrt((m["predicted_te"] ** 2).rolling(12).mean())
+
+    rows = []
+    for name, g in [("research 2001-2014", m[m["period"] == "research"]),
+                    ("validation 2015-2020", m[m["period"] == "validation"]), ("2001-2020", m)]:
+        rows.append({"period": name, "months": len(g),
+                     "pred_te_ann": np.sqrt((g["predicted_te"] ** 2).mean()),
+                     "real_te_ann_gross": g["active_gross"].std() * np.sqrt(12),
+                     "real_te_ann_net": g["active_net"].std() * np.sqrt(12),
+                     "bias": g["z"].std(),
+                     "bias_band_lo": 1 - 2 * np.sqrt(1 / (2 * len(g))),
+                     "bias_band_hi": 1 + 2 * np.sqrt(1 / (2 * len(g))),
+                     "share_months_abs_z_over_2": (g["z"].abs() > 2).mean()})
+    summ = pd.DataFrame(rows)
+    summ.to_csv(os.path.join(HERE, "risk_strategy_te.csv"), index=False)
+    m[["rebalance_date", "month", "period", "predicted_te", "active_gross", "active_net", "z",
+       "pred_te_12m", "real_te_12m"]].to_csv(os.path.join(HERE, "risk_strategy_te_monthly.csv"), index=False)
+
+    show = summ.copy()
+    for c in ["pred_te_ann", "real_te_ann_gross", "real_te_ann_net", "share_months_abs_z_over_2"]:
+        show[c] = (100 * show[c]).round(2)
+    print(f"Predicted vs realised TE of the strategy's own holdings ({tag}); TE in % a year, "
+          f"bias = std(realised / predicted), 1 = calibrated, band = rough 95% range:")
+    print(show.round(2).to_string(index=False))
+
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        print("matplotlib not installed: skipped risk_strategy_te.png (the data is in risk_strategy_te_monthly.csv)")
+        return summ
+    fig, ax = plt.subplots(figsize=(9, 4))
+    ax.plot(m["month"], 100 * m["predicted_te"], color="tab:blue", lw=1, alpha=0.5, label="predicted TE (each month)")
+    ax.plot(m["month"], 100 * m["real_te_12m"], color="tab:red", lw=1.8, label="realised TE (trailing 12 months)")
+    ax.plot(m["month"], 100 * m["pred_te_12m"], color="tab:blue", lw=1.8, label="predicted TE (trailing 12 months)")
+    ax.axhline(5, color="grey", ls=":", lw=1, label="5% target")
+    ax.axvline(end_research + pd.offsets.MonthEnd(1), color="black", ls="--", lw=1)
+    ax.text(end_research, ax.get_ylim()[1] * 0.97, "  validation", va="top")
+    ax.set_ylabel("tracking error, % a year")
+    ax.set_title("Risk model: predicted vs realised tracking error of the strategy")
+    ax.legend(loc="lower left", fontsize=8, frameon=False)
+    fig.tight_layout()
+    fig.savefig(os.path.join(HERE, "risk_strategy_te.png"), dpi=150)
+    print("saved risk_strategy_te.png")
+    return summ
 
 
 if __name__ == "__main__":
@@ -197,14 +250,15 @@ if __name__ == "__main__":
     p.add_argument("--ks", type=int, nargs="+", default=[1, 3, 5, 10, 20])
     p.add_argument("--windows", type=int, nargs="+", default=[36, 60, 120])
     p.add_argument("--dates", type=int, default=None, help="only the first N rebalance dates (smoke test)")
-    p.add_argument("--practice", default=None)
+    p.add_argument("--strategy", nargs="?", const="aum1e9", default=None,
+                   help="predicted vs realised TE of the strategy's own holdings (backtest tag, default aum1e9)")
     p.add_argument("--alpha", action="store_true", help="add the alpha factor (alpha.alpha, the score the optimiser maximises)")
     a = p.parse_args()
 
-    data = fe.load_data(os.path.join(HERE, "data"))
-    if a.practice:
-        practice_check(a.practice, data)
+    if a.strategy:
+        strategy_check(a.strategy)
         sys.exit()
+    data = fe.load_data(os.path.join(HERE, "data"))
     if a.check:
         run_checks(fe.cut_data(data, pd.Timestamp("2014-12-31")))
         sys.exit()

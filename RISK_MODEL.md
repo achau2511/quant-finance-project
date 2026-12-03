@@ -93,16 +93,41 @@ Your long-only and position limits should close most of that gap; the backtest's
 They are now final: `K = 5` factors, `WINDOW = 120` months, chosen on the research period with Justin's
 alpha (`python risk_research.py --alpha --ks 3 5 10 20 --windows 36 60 120`, results in `risk_summary_alpha.csv`).
 
-Once `strategy.py` runs, I'll do the predicted-vs-realised TE check on its actual holdings myself
-(by wrapping `build_portfolio`), so you don't need to log anything extra.
+## 4b. Does it work on the strategy's own holdings?
+
+Yes. `predicted_te` (logged by `strategy.py` every month) against the realised active return of the final
+$1bn backtest (`python risk_research.py --strategy`):
+
+| period | months | predicted TE | realised TE | bias (1 = right) | rough 95% band |
+|---|---|---|---|---|---|
+| research 2001–2014 | 168 | 4.70% | 4.93% | 1.05 | 0.89–1.11 |
+| validation 2015–2020 | 72 | 4.92% | 4.91% | 1.01 | 0.83–1.17 |
+| 2001–2020 | 240 | 4.77% | 4.95% | 1.04 | 0.91–1.09 |
+
+Realised TE is before costs (after costs it is 0.01–0.02 points higher). In both periods the bias is inside
+its band, including 2015–2020, which the model never saw; 4.2% of months had a surprise beyond 2 predicted
+standard deviations (about 4.6% expected).
+
+**But the average hides two errors that offset each other** (`risk_strategy_te.png`, year by year from
+`risk_strategy_te_monthly.csv`). Predicted TE stays near 5% every month, while realised TE swings:
+- most calm years are **over-predicted** (bias 0.4–0.9, e.g. 2005: 4.9% predicted, 1.9% realised);
+- the 2009 momentum crash is badly **under-predicted** (4.8% predicted, 12.4% realised; March 2009 was a
+  −6 standard deviation month), and so is 2015 (4.6% vs 6.2%).
+
+Leaving out January 2009 to June 2010, the bias is 0.89: the model is mildly conservative most of the time
+and too slow in a crisis. The 120-month window makes it react slowly to changes in volatility.
 
 ## 5. Reproducing the checks
 
 ```bash
 python risk_research.py --check                              # look-ahead, HW5 match, positive definite
 python risk_research.py                                      # full K x window grid, research period
-python risk_research.py --alpha --ks 5 10 --windows 60 120   # with the alpha factor
+python risk_research.py --alpha --ks 3 5 10 20 --windows 36 60 120   # choice of K and window
+python risk_research.py --strategy                           # the strategy's own predicted vs realised TE (seconds)
 ```
 
 Results: `risk_summary*.csv`, `risk_monthly*.csv`, `risk_scree*.csv`; every configuration tried is logged in `risk_log.csv`.
-The validation period (2015–2020) has **not** been looked at yet. It is run once, at the end, with `--validation`.
+`--strategy` writes `risk_strategy_te.csv`, `risk_strategy_te_monthly.csv` and, if matplotlib is installed,
+`risk_strategy_te.png`.
+K and window were chosen on 2001–2014 only. The 2015–2020 figures in section 4b come from the team's one-time
+final backtest; nothing was re-tuned after seeing them.
