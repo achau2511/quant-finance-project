@@ -39,16 +39,24 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ------------------------------------------------------------------------------------------
-# Settings. Every one of these is a decision we must defend on the slides; the values here are
-# reasonable starting points, to be re-tuned once the real alpha and risk models are in.
+# Settings. Every one of these is a decision we must defend on the slides. Every configuration
+# tried is in portfolio_tuning_log.csv (research period 2001-2014 only; validation untouched).
 # ------------------------------------------------------------------------------------------
 SETTINGS = {
     "te_target": 0.05,        # annual predicted tracking error the mandate asks for
     "max_active": 0.03,       # |w - w_bench| <= 3% per stock (2% often cannot reach 5% TE long-only)
     "sector_limit": 0.05,     # |active sector weight| <= 5%: our signals are not sector-timing calls
     "liq_days_adv": 1.0,      # hold at most 1 day of ADV: ~5 days to exit at 20% participation
-    "cost_aversion": 1.0,     # 1 = charge trades at the cost model's estimate; >1 = trade less
-    "max_turnover": None,     # optional hard cap on one-way turnover per month (e.g. 0.15)
+    # Cost aversion: 1 = charge trades at the cost model's estimate; >1 = trade less. Chosen = 8 on
+    # 2001-2014 only (portfolio_tuning_log.csv). Why above 1: the penalty weighs ONE month of
+    # forecast alpha against a cost paid once, but the forecasts are about 2x too big (expected vs
+    # realised alpha) and a position is held for many months, so cost 1 over-trades (161% turnover,
+    # 1.7%/yr cost). At 8: 48% turnover, 0.5%/yr cost, realised TE 5.0%, the most names (~180).
+    "cost_aversion": 8.0,
+    # Optional hard cap on one-way turnover per month. Not used: blending part-way to the target
+    # breaks the risk control (predicted 3.9% vs realised 5.1% TE at a 5% cap); the cost penalty
+    # controls turnover inside the optimisation instead.
+    "max_turnover": None,
     "aum": 1e9,               # fund size in dollars (costs and liquidity limits depend on it)
 }
 
