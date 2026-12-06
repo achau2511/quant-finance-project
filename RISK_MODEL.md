@@ -117,6 +117,9 @@ standard deviations (about 4.6% expected).
 Leaving out January 2009 to June 2010, the bias is 0.89: the model is mildly conservative most of the time
 and too slow in a crisis. The 120-month window makes it react slowly to changes in volatility.
 
+Realised TE after costs over any 5 years (rolling 60 months) ran from 3.1% to 7.0%, and only 15% of those
+windows fell within 4.5–5.5%. That is why the sealed-test TE forecast is about 5% with a range of 3.5–6.5%.
+
 ## 5. Reproducing the checks
 
 ```bash

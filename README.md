@@ -12,6 +12,7 @@ pip install numpy pandas
 ```
 
 Nothing else is needed (tested with Python 3.13, numpy 2.1, pandas 2.2). Run every command from this folder.
+matplotlib is optional: only `risk_research.py --strategy` uses it, for one chart.
 
 ## The strategy in one paragraph
 
@@ -58,12 +59,14 @@ See [RISK_MODEL.md](RISK_MODEL.md) for details.
 | Command | What it gives | Output |
 |---|---|---|
 | `python risk_research.py --check` | look-ahead, HW5 match, positive-definite checks | printed |
-| `python risk_research.py --alpha --ks 3 5 10 20 --windows 36 60 120` | choice of K and window: predicted vs realised TE of test portfolios, research period | `risk_summary_alpha.csv`, `risk_monthly_alpha.csv`, `risk_scree_alpha.csv`, **logs** to `risk_log.csv` |
+| `python risk_research.py` | PCA only: predicted vs realised TE of test portfolios, research period (the 2.48x on the risk model slide) | `risk_summary.csv`, `risk_monthly.csv`, `risk_scree.csv`, **logs** to `risk_log.csv` |
+| `python risk_research.py --alpha --ks 3 5 10 20 --windows 36 60 120` | with the alpha factor: choice of K and window (the 1.13x on the risk model slide, appendix B) | `risk_summary_alpha.csv`, `risk_monthly_alpha.csv`, `risk_scree_alpha.csv`, **logs** to `risk_log.csv` |
+| `python risk_research.py --strategy` | the strategy's own predicted vs realised TE, by period and by month, and the range of realised TE over any 5 years (used for the sealed-test TE range); needs the final backtest's files | `risk_strategy_te.csv`, `risk_strategy_te_monthly.csv`, `risk_strategy_te.png` (only if matplotlib is installed) |
 | `python fundamental_research.py` | the fundamental risk model we compared against (not used by the strategy) | `fundamental_results/` |
 
-Predicted vs realised tracking error **of the strategy's own holdings**: predicted TE for every month is in
-`portfolio_diagnostics_aum1e9.csv` (column `predicted_te`, computed from the same risk model), realised
-active returns are in `practice_results_aum1e9.csv`. `run_portfolio.py` prints both averages.
+`--strategy` re-runs nothing and takes seconds: it reads the monthly predicted TE from
+`portfolio_diagnostics_aum1e9.csv` (column `predicted_te`, from the same risk model) and the realised active
+returns from `practice_results_aum1e9.csv`.
 
 ### 4-5. Portfolio construction and backtest
 

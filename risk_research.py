@@ -196,6 +196,7 @@ def strategy_check(tag="aum1e9"):
     m["z"] = m["active_gross"] / (m["predicted_te"] / np.sqrt(12))      # realised / predicted, monthly
     m["real_te_12m"] = m["active_gross"].rolling(12).std() * np.sqrt(12)  # trailing 12-month realised TE
     m["pred_te_12m"] = np.sqrt((m["predicted_te"] ** 2).rolling(12).mean())
+    m["real_te_60m"] = m["active_net"].rolling(60).std() * np.sqrt(12)    # trailing 5-year, after costs
 
     rows = []
     for name, g in [("research 2001-2014", m[m["period"] == "research"]),
@@ -211,7 +212,7 @@ def strategy_check(tag="aum1e9"):
     summ = pd.DataFrame(rows)
     summ.to_csv(os.path.join(HERE, "risk_strategy_te.csv"), index=False)
     m[["rebalance_date", "month", "period", "predicted_te", "active_gross", "active_net", "z",
-       "pred_te_12m", "real_te_12m"]].to_csv(os.path.join(HERE, "risk_strategy_te_monthly.csv"), index=False)
+       "pred_te_12m", "real_te_12m", "real_te_60m"]].to_csv(os.path.join(HERE, "risk_strategy_te_monthly.csv"), index=False)
 
     show = summ.copy()
     for c in ["pred_te_ann", "real_te_ann_gross", "real_te_ann_net", "share_months_abs_z_over_2"]:
@@ -219,6 +220,10 @@ def strategy_check(tag="aum1e9"):
     print(f"Predicted vs realised TE of the strategy's own holdings ({tag}); TE in % a year, "
           f"bias = std(realised / predicted), 1 = calibrated, band = rough 95% range:")
     print(show.round(2).to_string(index=False))
+    r5 = m["real_te_60m"].dropna()
+    print(f"Realised TE after costs over any 5 years (rolling 60 months, {len(r5)} windows): "
+          f"{100 * r5.min():.1f}% to {100 * r5.max():.1f}% a year; "
+          f"{100 * r5.between(0.045, 0.055).mean():.0f}% of windows within 4.5-5.5%")
 
     try:
         import matplotlib
